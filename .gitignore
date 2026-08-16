@@ -1,0 +1,24 @@
+# Dépendances Composer
+/vendor/
+composer.lock
+
+# Fichiers générés par l'application
+/exports/pdf/*
+/exports/excel/*
+!/exports/pdf/.gitkeep
+!/exports/excel/.gitkeep
+
+# Logs et fichiers temporaires
+*.log
+*.tmp
+
+# Environnement local
+.env
+.env.local
+
+# Système / éditeurs
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/

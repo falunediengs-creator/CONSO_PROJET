@@ -1,0 +1,15 @@
+# Redirige la racine vers le dossier public/ (point d'entrée de l'application)
+RewriteEngine On
+RewriteBase /project/
+
+# Ne pas réécrire ce qui est déjà dans public/ ni les dossiers servis tels quels
+RewriteCond %{REQUEST_URI} !/public/
+RewriteCond %{REQUEST_URI} !/(config|includes|modules|assets|exports|sql|vendor)/
+RewriteRule ^(.*)$ public/$1 [L]
+
+# Empêche l'accès direct aux dossiers sensibles
+<IfModule mod_rewrite.c>
+    RewriteRule ^(config|includes|sql|vendor)/ - [F,L]
+</IfModule>
+
+Options -Indexes
